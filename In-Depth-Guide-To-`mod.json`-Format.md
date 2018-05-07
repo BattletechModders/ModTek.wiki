@@ -1,0 +1,1 @@
+Documentation about the `mod.json` would be here, if it was written yet.
