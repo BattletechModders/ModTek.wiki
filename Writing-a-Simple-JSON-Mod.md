@@ -1,0 +1,1 @@
+What's that? A guide you're looking for? It's in another castle!
