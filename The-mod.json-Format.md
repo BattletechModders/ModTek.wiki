@@ -1,4 +1,29 @@
-# The ModTek `mod.json` format
+**tl;dr:** *Use this base `mod.json` template to start off with. Every field except `Name` is optional.*
+
+```json
+{
+    "Name": "MyAwesomeMod",
+    "Enabled": true,
+
+    "Version": "0.1.0",
+    "Description": "An awesome mod to do awesome things",
+    "Author": "mpstark",
+    "Website": "www.github.com/mpstark/ModTek",
+    "Contact": "fakeemail@fakeemail.com",
+
+    "DLL": "MyAwesomeMod.dll",
+    "DLLEntryPoint": "MyAwesomeNamespace.MyCoolClass.MySweetMethod"
+    "Settings": {
+        "DoCoolStuff": true,
+        "BadStuffToAvoid": 1000
+    }
+
+    "Manifest": [
+        { "Type": "MechDef", "Path": "MyMechDefs" },
+        { "Type": "ChassisDef", "Path": "MyChassisDefs\chassisdef_specific_chassis.json" }
+    ]
+}
+```
 
 Every ModTek mod needs a `mod.json` folder in the root of its directory i.e. `\BATTLETECH\Mods\MyAwesomeMod\mod.json`. This file contains information about your mod, serves as a table of contents, and tells ModTek how your mod should be loaded.
 
@@ -49,6 +74,11 @@ If your mod includes a DLL, then it can be passed a string containing settings f
 {
     "Name": "MyAwesomeMod",
     "Enabled": true,
+
+    "Description": "An awesome mod to do awesome things",
+    "Author": "mpstark",
+    "Website": "www.github.com/mpstark/ModTek",
+    "Contact": "fakeemail@fakeemail.com",
 
     "DLL": "MyAwesomeMod.dll",
     "DLLEntryPoint": "MyAwesomeNamespace.MyCoolClass.MySweetMethod",
