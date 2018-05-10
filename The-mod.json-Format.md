@@ -12,7 +12,7 @@
     "Contact": "fakeemail@fakeemail.com",
 
     "DLL": "MyAwesomeMod.dll",
-    "DLLEntryPoint": "MyAwesomeNamespace.MyCoolClass.MySweetMethod"
+    "DLLEntryPoint": "MyAwesomeNamespace.MyCoolClass.MySweetMethod",
     "Settings": {
         "DoCoolStuff": true,
         "BadStuffToAvoid": 1000
@@ -20,7 +20,7 @@
 
     "Manifest": [
         { "Type": "MechDef", "Path": "MyMechDefs" },
-        { "Type": "ChassisDef", "Path": "MyChassisDefs\chassisdef_specific_chassis.json" }
+        { "Type": "ChassisDef", "Path": "MyChassisDefs\\chassisdef_specific_chassis.json" }
     ]
 }
 ```
