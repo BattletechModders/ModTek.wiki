@@ -126,4 +126,47 @@ public static void Postfix(LanceConfiguratorPanel __instance, ref bool __result)
 }
 ```
 
-Compile, drag the compiled result to our mod folder, run the game and it works!
+You'll notice that we had to do some extra stuff to satisfy the side effects of the original method, namely make a list of MechDefs to pass to `RefreshLanceInfo`. Compile, drag the compiled result to our mod folder, run the game and it works!
+
+### Making it better
+
+Remember when I said that ModTek could pass you the settings json from the `mod.json` file? Let's use it! The easiest way to to create a settings class with some default values. We don't have to setup a constructor because one is generated for us for such a simple class.
+
+```csharp
+internal class ModSettings
+{
+    public float MaxTonnage = 300;
+    public bool OnlyInSimGame = true;
+}
+```
+
+```csharp
+internal static ModSettings Settings = new ModSettings();
+public static void Init(string directory, string settingsJSON)
+{
+    var harmony = HarmonyInstance.Create("io.github.mpstark.DropLimit");
+    harmony.PatchAll(Assembly.GetExecutingAssembly());
+
+    // read settings
+    try
+    {
+        Settings = JsonConvert.DeserializeObject<ModSettings>(settingsJSON);
+    }
+    catch (Exception)
+    {
+        Settings = new ModSettings();
+    }
+}
+```
+
+This will use Newtonsoft.Json to create a new settings object for our mod, which will be stored in a our static class that holds `Init`. If the settings json has problems or doesn't exist, then we'll just use the default settings. Note that this sort of error handling is *fast and loose* and you should actually do it.
+
+Now it's easy to change our patch to use these settings.
+
+```csharp
+if (DropLimit.Settings.OnlyInSimGame && __instance.IsSimGame)
+    return;
+// ...
+if (lanceTonnage <= DropLimit.Settings.MaxTonnage)
+    return;
+```
