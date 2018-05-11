@@ -1,1 +1,0 @@
-This would be where a walkthrough the construction of a mod would be, but.. alas, it hasn't been written yet.
