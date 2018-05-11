@@ -2,6 +2,6 @@ This will be a guide for writing a fairly simple mod -- making the Leopard have 
 
 * Create new solution with project
 * Import needed references (harmony, assembly-csharp, unity, newtonsoft)
-* Research how modification needs to work
+* Research how modification needs to work with dnspy
 * Write the patch
 * Init
