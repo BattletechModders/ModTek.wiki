@@ -164,7 +164,7 @@ This will use Newtonsoft.Json to create a new settings object for our mod, which
 Now it's easy to change our patch to use these settings.
 
 ```csharp
-if (DropLimit.Settings.OnlyInSimGame && __instance.IsSimGame)
+if (DropLimit.Settings.OnlyInSimGame && !__instance.IsSimGame)
     return;
 // ...
 if (lanceTonnage <= DropLimit.Settings.MaxTonnage)
