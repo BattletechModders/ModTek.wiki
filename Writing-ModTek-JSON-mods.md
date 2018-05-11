@@ -6,7 +6,7 @@ For all three examples, we will first need to write a `mod.json` file for ModTek
 
 ## EliminateAudioDelays, making simple changes to an existing JSON file
 
-As described in the `mod.json` article, we'll setup ours to look like this:
+As described in the `mod.json` [article](https://github.com/Mpstark/ModTek/wiki/The-mod.json-Format), we'll setup ours to look like this:
 
 ```json
 {
