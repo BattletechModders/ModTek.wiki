@@ -159,7 +159,7 @@ public static void Init(string directory, string settingsJSON)
 }
 ```
 
-This will use Newtonsoft.Json to create a new settings object for our mod, which will be stored in a our static class that holds `Init`. If the settings json has problems or doesn't exist, then we'll just use the default settings. Note that this sort of error handling is *fast and loose* and you should actually do it.
+This will use Newtonsoft.Json to create a new settings object for our mod, which will be stored in a our static class that holds `Init`. If the settings json has problems or doesn't exist, then we'll just use the default settings. Note that this sort of error handling is *fast and loose* and you shouldn't actually do it.
 
 Now it's easy to change our patch to use these settings.
 
