@@ -105,7 +105,7 @@ The real meat and butter. This is where you store information about you'd like t
 
     "Manifest": [
         { "Type": "MechDef", "Path": "MyMechDefs" },
-        { "Type": "ChassisDef", "Path": "MyChassisDefs\chassisdef_specific_chassis.json" }
+        { "Type": "ChassisDef", "Path": "MyChassisDefs\\chassisdef_specific_chassis.json" }
     ]
 }
 ```
