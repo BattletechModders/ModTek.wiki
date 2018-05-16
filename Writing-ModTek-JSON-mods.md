@@ -24,7 +24,7 @@ As described in the `mod.json` [article](https://github.com/Mpstark/ModTek/wiki/
 }
 ```
 
-Since the file that we want to modify already exists in the game at the path `BattleTech_Data\StreamingAssets\data\constants\AudioConstants.json`, we'll simply use ModTek's implicit StreamingAssets mirror folder. Everything in this mirror of the existing files will be loaded *without specifying it in the `mod.json` manifest*, if it's in the same place with the same name.
+Since the file that we want to modify already exists in the game at the path `BattleTech_Data\StreamingAssets\data\constants\AudioConstants.json`, we'll simply use ModTek's implicit StreamingAssets mirror folder. Everything in this mirror of the existing files will be loaded *without specifying it in the `mod.json` manifest*, if it's in the same place with the same name. Additionally, you should not use the `StreamingAssets` folder for new files, just ones like `AudioConstants.json` that already exist.
 
 So we'll just copy the existing file over to our mod folder in the path `BATTLETECH\Mods\EliminateAudioDelays\StreamingAssets\data\constants\AudioConstants.json`. Then we'll open that file with our favorite text editor (I love Visual Studio Code with the JSON linter!).
 
@@ -204,6 +204,8 @@ Even though we didn't change anything other than add that single hardpoint to th
 As always, each individual mod that you ship out as a mod folder needs a `mod.json` file. In the previous cases, we didn't need to specify a manifest because we were changing existing game files. If we want to add new files, then we need to add a manifest to the `mod.json` file.
 
 Say that we wanted to add some 'Mech loadouts for existing chassis. After writing the Mechdef files, with standard BattleTech modding, you'd have to add each to the `VersionManifest.csv` or add an addendum. You can think of the `mod.json` manifest as exactly the same thing, except you don't have to use `.csv`, you don't have to fake a time and date, you don't have to count commas, and most importantly ***you can specify entire folders for a single type***.
+
+*Note: The `StreamingAssets` folder should not contain new entries, just ones from the base game that you want to modify, even if you point at them in the manifest.*
 
 ```json
 {
