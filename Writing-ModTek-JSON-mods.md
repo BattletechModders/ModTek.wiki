@@ -6,7 +6,7 @@ Developing a JSON mod for ModTek is fairly straightforward and in this article/g
 
 For all of the examples, we will first need to write a `mod.json` file for ModTek to read. Much more in-depth documentation for that [is here](https://github.com/Mpstark/ModTek/wiki/The-mod.json-Format).
 
-Note: The log file at the path `BATTLETECH\Mods\ModTek.log` is very helpful for figuring out if something has worked or not. There is also the game log located at `BATTLETECH\BattleTech_Data\output_log.txt` that can tell you if something broke in the game.
+*Note: The log file at the path `BATTLETECH\Mods\ModTek.log` is very helpful for figuring out if something has worked or not. There is also the game log located at `BATTLETECH\BattleTech_Data\output_log.txt` that can tell you if something broke in the game.*
 
 ## EliminateAudioDelays, making simple changes to an existing JSON file
 
