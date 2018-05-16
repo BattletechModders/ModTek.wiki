@@ -42,9 +42,23 @@ Save the file and your mod is now complete. What happens when BattleTech loads t
 
 Also, before you distribute anything, you should probably check it over. VSCode has a linter extension for JSON, but if you have a different editor, you should give it a quick once-over in a linter like [this free online one](https://jsonlint.com/). A linter will try to point out things that are wrong, like you missed a comma somewhere or have a missing brace.
 
+## Changing how many 'Mech pieces it takes to salvage
+
+If we want to change something that is in a second level, we have to include the parent object as well. In `\simGameConstants\SimGameConstants.json`, there is a single value, "DefaultMechPartMax", that changes how many pieces of salvage that it takes to combine and fix up a 'Mech, however, this is part of a larger object, called "Story". If we simply wanted to change this value and nothing else, our partial JSON would look like this:
+
+```json
+{
+    "Story" : {
+        "DefaultMechPartMax" : 5
+    }
+}
+```
+
+Note that even though we specified the "Story" object, we didn't have to include all of the values of it.
+
 ## Modding the AS7-D head hardpoint, or, why HBS should have made `Locations` a JObject
 
-Based on the previous example, you would expect everything to follow the same basic pattern, remove everything that you're not changing, and change the things that you are. And for anything that is a JObject, i.e. the things surrounded by `{}` and that have `"Keys"` on the left, a colon `:` in the middle, and `"Values"` on the right.
+Based on the previous examples, you would expect everything to follow the same basic pattern, remove everything that you're not changing, and change the things that you are. And for anything that is a JObject, i.e. the things surrounded by `{}` and that have `"Keys"` on the left, a colon `:` in the middle, and `"Values"` on the right.
 
 Unfortunately, with JArrays, which are surrounded by `[]` braces, things are a little bit more complicated then they could have been. Since they don't have keys, they can't be indexed well, and since their order is arbitrary and could change between game version, they can't be relied upon to be in the same spots. With some simple arrays, you can make assumptions on how a JSON merge should go, but because of the relatively complex nature of BattleTech's JSON, ***any change that you make to an array, replaces that array with yours, including things you didn't edit.***
 
