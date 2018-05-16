@@ -189,6 +189,9 @@ public static class MyAwesomeMod
 JSON that is in the same `StreamingAssets` path as an existing manifest entry will not *replace* the file, it will **merge** on-top of it. You can also specify that a manifest entry should be merged if an existing entry is found, by adding the `ShouldMergeJSON` field to a manifest entry like so:
 
 ```json
+"Manifest": [
+    { "Type": "MechDef", "Path": "MyMechDefs", "ShouldMergeJSON": true }
+]
 ```
 
 Merging follows mod load order.
