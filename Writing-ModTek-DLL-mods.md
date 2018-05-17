@@ -22,7 +22,11 @@ In our case, we want to simply add the condition that you cannot launch a missio
 
 ## Setting Your Project Up
 
-Create a new project and solution with Visual Studio. On the right, make sure that you add references to the `0Harmony.dll` and `Assembly-CSharp.dll`. If you will be using the settings from your `mod.json`, you will also need `Newtonsoft.Json.dll`. All of these files can be found in your `BATTLETECH\BattleTech_Data\managed` directory (except Harmony if you haven't installed BTML, which you should have). It's a hassle to change the other references like System and such to match the installed game and unless you're doing something special, you can skip changing the references. You do not need to reference BTML or ModTek.
+Create a new project and solution with Visual Studio. You should target .net 3.5, as this is what the game is using.
+
+On the right, make sure that you add references to the `0Harmony.dll` and `Assembly-CSharp.dll`. If you will be using the settings from your `mod.json`, you will also need `Newtonsoft.Json.dll`. All of these files can be found in your `BATTLETECH\BattleTech_Data\managed` directory (except Harmony if you haven't installed BTML, which you should have). 
+
+It's a hassle to change the other references like System and such to match the installed game and unless you're doing something special, you can skip changing the references. You do not need to reference BTML or ModTek.
 
 ## Actually Writing Your Mod
 
