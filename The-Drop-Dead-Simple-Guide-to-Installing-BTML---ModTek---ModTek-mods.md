@@ -5,7 +5,7 @@ BTML releases are hosted on GitHub [here](https://github.com/Mpstark/BattleTechM
 Find where BattleTech has been installed to. You're looking for a folder called `BATTLETECH`. Default paths are:
 
 * Steam: `Steam\steamapps\common\BATTLETECH\`
-* GOG Galaxy: `GOG Galaxy\Games\BATTLETECH\
+* GOG Galaxy: `GOG Galaxy\Games\BATTLETECH\`
 
 In this directory, there will be a directory: `BATTLETECH\BattleTech_Data\Managed\`. It will have lots of `.dll` files in it, including the one that we'll be injecting into: `Assembly-CSharp.dll`.
 
