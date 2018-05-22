@@ -13,6 +13,8 @@ Drag all of the files from the downloaded BTML zip into this folder. There shoul
 
 Run `BattleTechModLoaderInjector.exe` after it has been moved into the directory `BATTLETECH\BattleTech_Data\Managed\`. It'll pop open a console window and inject into `Assembly-CSharp.dll` after backing it up. The file may be a little smaller after injecting, that's normal.
 
+Whatever you do, do not ever put `BattleTechModLoader.dll` or `0Harmony.dll` into the `BATTLETECH\Mods` folder. This will create an infinite loop of BTML loading itself -- it's not pretty.
+
 BTML is now installed.
 
 # ModTek
