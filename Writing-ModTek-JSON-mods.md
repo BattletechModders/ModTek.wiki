@@ -2,7 +2,7 @@
 
 ModTek makes mods that change JSON values or add new JSON files far, far better for the end-user. Instead of manually editing existing game files or replacing them with the ones that you provide, they can simply drag and drop your mod folder into the `\BATTLETECH\Mods\` directory and ModTek will take care of the rest, both by adding new JSON files into the manifest and by merging JSON that matches existing files onto the game JSON. Uninstalling your mod or updating it is as simple as deleting the existing folder and/or replacing it.
 
-Developing a JSON mod for ModTek is fairly straightforward and in this article/guide, we'll build three different mods. First, we'll make a simple mod that changes the `StreamingAssets\data\constants\AudioConstants.json` file as suggested by [Alec Meer at RockPaperShotgun](https://www.rockpapershotgun.com/2018/05/02/battletech-speed-fix/) based on community findings. After that, we'll build a mod that changes an hardpoint on a mech chassis. Finally we'll add new variants of an existing chassis.
+Developing a JSON mod for ModTek is fairly straightforward and in this article/guide, we'll build three different mods. First, we'll make a simple mod that changes the `StreamingAssets\data\constants\AudioConstants.json` file as suggested by [Alec Meer at RockPaperShotgun](https://www.rockpapershotgun.com/2018/05/02/battletech-speed-fix/) based on community findings. After that, we'll build a mod that changes a hardpoint on a mech chassis. Finally we'll add new variants of an existing chassis.
 
 For all of the examples, we will first need to write a `mod.json` file for ModTek to read. Much more in-depth documentation for that [is here](https://github.com/Mpstark/ModTek/wiki/The-mod.json-Format).
 
