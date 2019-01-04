@@ -8,7 +8,7 @@
     "Version": "0.1.0",
     "Description": "An awesome mod to do awesome things",
     "Author": "mpstark",
-    "Website": "www.github.com/mpstark/ModTek",
+    "Website": "www.github.com/BattletechModders/ModTek",
     "Contact": "fakeemail@fakeemail.com",
 
     "DLL": "MyAwesomeMod.dll",
@@ -59,7 +59,7 @@ Next, is the `Enabled` field, which will tell ModTek to either load your mod or 
 
     "Description": "An awesome mod to do awesome things",
     "Author": "mpstark",
-    "Website": "www.github.com/mpstark/ModTek",
+    "Website": "www.github.com/BattletechModders/ModTek",
     "Contact": "fakeemail@fakeemail.com"
 }
 ```
@@ -139,7 +139,7 @@ If your mod includes a DLL, then it can be passed a string containing settings f
 
     "Description": "An awesome mod to do awesome things",
     "Author": "mpstark",
-    "Website": "www.github.com/mpstark/ModTek",
+    "Website": "www.github.com/BattletechModders/ModTek",
     "Contact": "fakeemail@fakeemail.com",
 
     "DLL": "MyAwesomeMod.dll",
@@ -196,6 +196,6 @@ JSON that is in the same `StreamingAssets` path as an existing manifest entry wi
 
 Merging follows mod load order.
 
-Merging JSON is described more in detail in the [JSON mod example article](https://github.com/Mpstark/ModTek/wiki/Writing-ModTek-JSON-mods). 
+Merging JSON is described more in detail in the [JSON mod example article](https://github.com/BattletechModders/ModTek/wiki/Writing-ModTek-JSON-mods). 
 
 Note: ***IF YOU NEED TO CHANGE SOMETHING IN AN ARRAY, YOU WILL HAVE TO COMPLETELY REPLACE THE ARRAY, INCLUDING CONTENT THAT YOU ARE NOT MODIFYING!*** This behavior is because BattleTech uses arrays in specific places where the behavior of other `MergeArrayHandling` options do not make sense.
