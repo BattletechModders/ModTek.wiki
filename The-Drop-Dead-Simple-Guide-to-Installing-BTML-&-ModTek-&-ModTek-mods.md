@@ -1,6 +1,6 @@
 # Installing BattleTech Mod Loader
 
-BTML releases are hosted on GitHub [here](https://github.com/janxious/BattleTechModLoader/releases). Make sure that you are downloading the actual release (will be something like "BTML-v0.3.0.zip") instead of the source. Check the zip file, it should contain an `.exe` and a couple `.dll`s.
+BTML releases are hosted on GitHub [here](https://github.com/BattletechModders/BattleTechModLoader/releases). Make sure that you are downloading the actual release (will be something like "BTML-v0.3.0.zip") instead of the source. Check the zip file, it should contain an `.exe` and a couple `.dll`s.
 
 Find where BattleTech has been installed to. You're looking for a folder called `BATTLETECH`. Default paths on windows are:
 
@@ -28,7 +28,7 @@ BTML is now installed.
 
 # ModTek
 
-Download `ModTek-vX.X.X.zip` (the Xs will be a specific version number) from the GitHub Releases page [here](https://github.com/janxious/ModTek/releases). Current releases should contain the `ModTek.dll` assembly and a unity asset file called `modtekassetbundle`.
+Download `ModTek-vX.X.X.zip` (the Xs will be a specific version number) from the GitHub Releases page [here](https://github.com/BattletechModders/ModTek/releases). Current releases should contain the `ModTek.dll` assembly and a unity asset file called `modtekassetbundle`.
 
 Navigate back to `BATTLETECH\`. If there isn't a `BATTLETECH\Mods\` folder, create it (this folder will be `BattleTech.app/Contents/Resources/Mods` on MacOS). Move `ModTek.dll` and `modtekassetbundle` into the `Mods` folder.
 
