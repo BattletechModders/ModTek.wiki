@@ -20,11 +20,13 @@ If you are comfortable in a command line interface (or on *nix), you can run `Ba
 
 ## Post-Injection
 
-The `Assembly-CSharp.dll` file may be a little smaller after injecting. That's normal.  You can delete the injected file and rename the `.orig` file back, or run `BattleTechModLoaderInjector.exe /restore` from a command prompt with `Win+R` and type `cmd <enter>` (or via Terminal.app` on MacOS).  Deleting the `.orig` file will invalidate the `/restore` feature.
+BTML is now installed. Whatever you do, do not ever put `BattleTechModLoader.dll` or `0Harmony.dll` into the BattleTech `\Mods` folder. This will create an infinite loop of BTML loading itself -- it's not pretty.
 
-Whatever you do, do not ever put `BattleTechModLoader.dll` or `0Harmony.dll` into the BattleTech `\Mods` folder. This will create an infinite loop of BTML loading itself -- it's not pretty.
+The `Assembly-CSharp.dll` file may be a little smaller after injecting. That's normal.  
 
-BTML is now installed.
+## Uninstalling
+
+You can delete the injected file and rename the `.orig` file back, or run `BattleTechModLoaderInjector.exe /restore` from a command prompt with `Win+R` and type `cmd <enter>` (or via Terminal.app` on MacOS).  Deleting the `.orig` file will invalidate the `/restore` feature.
 
 # ModTek
 
