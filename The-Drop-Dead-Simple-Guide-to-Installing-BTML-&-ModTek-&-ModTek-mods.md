@@ -1,5 +1,7 @@
 # ModTek 0.6.0 and after
 
+BTML has been integrated with ModTek in the 0.6.0 release.
+
 * If the `BATTLETECH\Mods\` directory doesn't exist, create it.
 * Move the entire ModTek folder from the release download into the `BATTLETECH\Mods\` folder
 * You should now have a `BATTLETECH\Mods\ModTek\` folder
