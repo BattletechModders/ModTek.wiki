@@ -1,3 +1,13 @@
+# ModTek 0.6.0 and after
+
+* If the `BATTLETECH\Mods\` directory doesn't exist, create it.
+* Move the entire ModTek folder from the release download into the `BATTLETECH\Mods\` folder
+* You should now have a `BATTLETECH\Mods\ModTek\` folder
+* Run the injector program (`ModTekInjector.exe`) in that folder
+* DO NOT move anything from the `BATTLETECH\Mods\ModTek\` folder, it is self-contained.
+
+# ModTek 0.5.1 and before
+
 # Installing BattleTech Mod Loader
 
 BTML releases are hosted on GitHub [here](https://github.com/BattletechModders/BattleTechModLoader/releases). Make sure that you are downloading the actual release (will be something like "BTML-v0.3.0.zip") instead of the source. Check the zip file, it should contain an `.exe` and a couple `.dll`s.
