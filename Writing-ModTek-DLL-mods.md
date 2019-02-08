@@ -6,13 +6,12 @@ The easiest way to change how the game works is to see if you can do it by editi
 
 ### Tools
 
-This tutorial/walkthrough uses:
+This tutorial/walk-through uses:
 
 * BattleTech itself
 * [Visual Studio Community 2017](https://www.visualstudio.com/downloads/) to write and compile your mod's `.dll`
 * [dnSpy](https://github.com/0xd4d/dnSpy) to decompile game assembly back to C#
 * [Harmony](https://github.com/pardeike/Harmony) to patch methods at runtime
-* [BTML](https://github.com/BattletechModders/BattleTechModLoader) and [ModTek](https://github.com/BattletechModders/ModTek) obviously
 
 ## Do Your Research
 
@@ -24,9 +23,9 @@ In our case, we want to simply add the condition that you cannot launch a missio
 
 Create a new project and solution with Visual Studio. You should target .net 3.5, as this is what the game is using.
 
-On the right, make sure that you add references to the `0Harmony.dll` and `Assembly-CSharp.dll`. If you will be using the settings from your `mod.json`, you will also need `Newtonsoft.Json.dll`. All of these files can be found in your `BATTLETECH\BattleTech_Data\managed` directory (except Harmony if you haven't installed BTML, which you should have). 
+On the right, make sure that you add references to the `0Harmony.dll` and `Assembly-CSharp.dll`. If you will be using the settings from your `mod.json`, you will also need `Newtonsoft.Json.dll`. 
 
-It's a hassle to change the other references like System and such to match the installed game and unless you're doing something special, you can skip changing the references. You do not need to reference BTML or ModTek.
+It's a hassle to change the other references like System and such to match the installed game and unless you're doing something special, you can skip changing the references. You do not need to reference ModTek.
 
 ## Actually Writing Your Mod
 
@@ -48,7 +47,7 @@ public static class LanceConfiguratorPanel_ValidateLance_Patch
 
 Right now, it doesn't do anything and it won't even get called. You'll notice that it's static class with a `Postfix` method, that it's got an annotation that has the type (we're `using BattleTech.UI;` at the top of the file) and method name passed as a (magic) string. This is to tell Harmony which method specifically that we want to patch (if it is overloaded, you'll need to provide an array of parameter types too!). But first, in order for this patch to even get setup, we'll need to setup Harmony to read these annotations.
 
-BTML/ModTek will call `Init(void)`, `Init(string, string)` or you can setup a custom entry point in your `mod.json` file. We'll just use the default entry point with the two string parameters, they'll be useful to us later. So we'll setup a 'main' static class that contains an `Init(string, string)`.
+ModTek will call `Init(void)`, `Init(string, string)` or you can setup a custom entry point in your `mod.json` file. We'll just use the default entry point with the two string parameters, they'll be useful to us later. So we'll setup a 'main' static class that contains an `Init(string, string)`.
 
 ```csharp
 public static class DropLimit
