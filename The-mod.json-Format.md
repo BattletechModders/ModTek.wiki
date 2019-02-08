@@ -249,3 +249,9 @@ public static class MyAwesomeMod
     }
 }
 ```
+
+### Misc.
+
+|Field|Type|Description|
+|:---|:---:|---|
+|IgnoreLoadFailure|bool|Should ModTek report when this mod doesn't load?|
