@@ -20,7 +20,7 @@
 
     "Manifest": [
         { "Type": "MechDef", "Path": "MyMechDefs" },
-        { "Type": "ChassisDef", "Path": "MyChassisDefs\\chassisdef_specific_chassis.json" }
+        { "Type": "ChassisDef", "Path": "MyChassisDefs/chassisdef_specific_chassis.json" }
     ]
 }
 ```
@@ -39,7 +39,9 @@ The simplest possible `mod.json`:
 }
 ```
 
-## Enabled Status
+## Optional Fields
+
+### Enabled
 
 Next, is the `Enabled` field, which will tell ModTek to either load your mod or to ignore it. If the `Enabled` field is missing, the mod is loaded, but you should always include this if you plan on giving this mod out so that, in the event that they'd like to toggle your mod off for a bit, the field is already there.
 
@@ -50,25 +52,18 @@ Next, is the `Enabled` field, which will tell ModTek to either load your mod or 
 }
 ```
 
-## Information
-
-```json
-{
-    "Name": "MyAwesomeMod",
-    "Enabled": true,
-
-    "Description": "An awesome mod to do awesome things",
-    "Author": "mpstark",
-    "Website": "www.github.com/BattletechModders/ModTek",
-    "Contact": "fakeemail@fakeemail.com"
-}
-```
+### Information
 
 These are optional informational fields that ModTek doesn't do anything with. In the future, they might be displayed in a UI somewhere and they are useful to users for informations sake.
 
-## Versioning
-
-While currently ModTek ignores versioning, it is user-friendly to include one. These fields will be used later for dependancies.
+|Field|Type|Description|
+|:---|:---:|---|
+|Version|string|Version of this mod|
+|Description|string|A short description of this mod|
+|Author|string|Author of this mod|
+|Website|string|The website that users should expect to find downloads for this mod and support|
+|Contact|string|Contact of the mod's author|
+|PackagedOn|DateTime|The date/time that this mod was packed on|
 
 ```json
 {
@@ -76,13 +71,50 @@ While currently ModTek ignores versioning, it is user-friendly to include one. T
     "Enabled": true,
 
     "Version": "0.1.0",
+    "Description": "An awesome mod to do awesome things",
+    "Author": "mpstark",
+    "Website": "www.github.com/BattletechModders/ModTek",
+    "Contact": "fakeemail@fakeemail.com",
     "PackagedOn": "2018-06-15T00:00:00Z"
 }
 ```
 
-## Dependancies
+### BattleTech Version
 
-A dependancy (field `DependsOn`, it's a JArray) implies that you want to load *after* that mod has been, while an explicit conflict (field `ConflictsWith`, it's a JArray) means that you never want to load if the other mod has been loaded. Currently all load order is handled automatically by a fairly simple dependancy calculator -- the results are always correct but are always the same. You cannot currently specify a specific load order. You will probably want to avoid `ConflictsWith` unless loading the other mod will break yours. A better load order algorithm will be developed, as well as being able to specify what load order you'd like.
+These fields determine if your mod will be loaded based on the BattleTech version. These were introduced in ModTek 0.5.1.
+
+|Field|Type|Description|
+|:---|:---:|---|
+|BattleTechVersion|string|The game version that this mod supports -- if this field is present, min and max will be ignored|
+|BattleTechVersionMin|string|The minimum version that this mod supports|
+|BattleTechVersionMax|string|The maximum version that this mod supports|
+
+```json
+{
+    "Name": "MyAwesomeMod",
+    "Enabled": true,
+    "BattleTechVersion": "1.4",
+}
+```
+
+```json
+{
+    "Name": "MyAwesomeMod",
+    "Enabled": true,
+    "BattleTechVersionMin": "1.2",
+    "BattleTechVersionMax": "1.3.2",
+}
+```
+
+### Dependancies
+
+These fields determine if ModTek should load your mod based on the other installed mods, and what order they should be loaded in.
+
+|Field|Type|Description|
+|:---|:---:|---|
+|DependsOn|array\<string\>|Don't load this mod if these mods are not loaded and load my mod after these mods|
+|OptionallyDependsOn|array\<string\>|Load this mod *after* these mods if they're in the load order|
+|ConflictsWith|array\<string\>|Don't load this mod if these mods are in the load order|
 
 ```json
 {
@@ -91,12 +123,31 @@ A dependancy (field `DependsOn`, it's a JArray) implies that you want to load *a
 
     "DependsOn": [ "CoolDep", "CoolDep2" ],
     "ConflictsWith": [ "EvilMod" ],
+    "OptionallyDependsOn": [ "MaybeDep", "MaybeDep2" ]
 }
 ```
 
-## Manifest
+### Manifest
 
-The real meat and butter. This is where you store information about you'd like to be added/updated to the VersionManifest at load. The `Manifest` field is a JArray that contains entries on what you'd like to load. Each entry requires a type and a relative path in your mod folder. If you specify a folder as the path, all files in that folder are recurisively searched for and added. The ID is implied either from the JSON itself or simply the filename without the extension.
+|Field|Type|Description|
+|:---|:---:|---|
+|Manifest|array\<object\>|Entries that will be added to the game|
+|CustomResourceTypes|array\<string\>|Custom resource types that this mod adds or consumes *(added in ModTek 0.7.0)*|
+|LoadImplicitManifest|bool|If the manifest should include the implicit StreamingAssets directory entry, *default true*|
+
+Each entry is a JObject with the following fields:
+
+|Field|Type|Description|
+|:---|:---:|---|
+|Path|string|*required* Relative path to the entry in the mod folder, if this is a directory, all files inside of that file|
+|Type|string|*required* Type of the entry, must be a BattleTechResourceType or a CustomResourceType|
+|Id|string|ID of this entry, if not provided, this is assumed based on JSON parsing or file name|
+|AssetBundleName|string|The asset bundle that this entry is in (generally used for models)|
+|AssetBundlePersistent|bool||
+|AddToAddendum|string|The VersionManifest addundum that this entry should be added to, if not provided, not added to any addendum|
+|AddToDB|bool|If this entry should be added to the MetadataDatabase (MDD/MDDB), only for particular types|
+|ShouldMergeJSON|bool|If this .json file should be merged to an existing entry|
+|ShouldAppendText|bool|If this .csv/.txt file should be appended to an existing entry *(added in ModTek 0.7.0)*|
 
 ```json
 {
@@ -105,16 +156,33 @@ The real meat and butter. This is where you store information about you'd like t
 
     "Manifest": [
         { "Type": "MechDef", "Path": "MyMechDefs" },
-        { "Type": "ChassisDef", "Path": "MyChassisDefs\\chassisdef_specific_chassis.json" }
+        { "Type": "MechDef", "Path": "MyMechDefMerges", "ShouldMergeJSON": true }
+        { "Type": "ChassisDef", "Path": "MyChassisDefs/chassisdef_specific_chassis.json" }
     ]
 }
 ```
 
-There is a special Manifest entry that is almost always implicitly included, that being the `StreamingAssets` directory in your mod folder, which mirrors that of the games `BATTLETECH\BattleTech_Data\StreamingAssets\`. Any file that mirrors a matching file, will either merge with (in the case of JSON) or replace (in the case of everything else) that file on load for the game. You can toggle off this behavior by adding the field `LoadImplicitManifest` and giving it a value of false in the base `mod.json` file.
+#### ModTek's Built-in Custom Resource Types
 
-## DLL
+Custom resource types were added in ModTek 0.7.0.
 
-If you're mod includes a DLL that you'd like ModTek to load through BTML, you should fill in the `DLL` field. The `DLLEntryPoint` is optional and ModTek defaults to any classes `public static Init()` or `public static Init(string myModDirectory, string settingsJson)`.
+|Type|Description|
+|:---|---|
+|Video|Video to be played by the game, generally by milestone or event *(replace only)*|
+|GameTip|Tips that play in the loading screens *(append/replace)*|
+|SoundBank|Sounds for the game *(replace only)*|
+|DebugSettings|Debug settings for the game *(merge JSON/replace)*|
+|AdvancedJSONMerge|Finer control of json merges *(add only)*|
+
+### DLL
+
+|Field|Type|Description|
+|:---|:---:|---|
+|DLL|string|Path to .dll file that should be loaded relative to the mod's directory|
+|DLLEntryPoint|string|Optional, the method that you want ModTek to call when your DLL is loaded|
+|EnableAssemblyVersionCheck|bool|Optional, if this assembly should be resolved no matter what version that other .`dll`s were linked against*(default true)* *(added in Modtek 0.6.0)*|
+
+If `DLL` is provided and `DLLEntryPoint` is omitted, all public, static methods named `Init` will be called.
 
 ```json
 {
@@ -126,9 +194,7 @@ If you're mod includes a DLL that you'd like ModTek to load through BTML, you sh
 }
 ```
 
-As you saw from the default, if your entry point has only void parameters, it will call that, otherwise it will call your entry point with two strings, the first is the path to your mod's directory, and the second is the settings json from `mod.json`.
-
-## Settings
+### Settings
 
 If your mod includes a DLL, then it can be passed a string containing settings from the `mod.json` file. 
 
@@ -183,19 +249,3 @@ public static class MyAwesomeMod
     }
 }
 ```
-
-### Special JSON Handling
-
-JSON that is in the same `StreamingAssets` path as an existing manifest entry will not *replace* the file, it will **merge** on-top of it. You can also specify that a manifest entry should be merged if an existing entry is found, by adding the `ShouldMergeJSON` field to a manifest entry like so:
-
-```json
-"Manifest": [
-    { "Type": "MechDef", "Path": "MyMechDefs", "ShouldMergeJSON": true }
-]
-```
-
-Merging follows mod load order.
-
-Merging JSON is described more in detail in the [JSON mod example article](https://github.com/BattletechModders/ModTek/wiki/Writing-ModTek-JSON-mods). 
-
-Note: ***IF YOU NEED TO CHANGE SOMETHING IN AN ARRAY, YOU WILL HAVE TO COMPLETELY REPLACE THE ARRAY, INCLUDING CONTENT THAT YOU ARE NOT MODIFYING!*** This behavior is because BattleTech uses arrays in specific places where the behavior of other `MergeArrayHandling` options do not make sense.
