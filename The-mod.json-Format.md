@@ -81,7 +81,7 @@ These are optional informational fields that ModTek doesn't do anything with. In
 
 ### BattleTech Version
 
-These fields determine if your mod will be loaded based on the BattleTech version. These were introduced in ModTek 0.5.1.
+These fields determine if your mod will be loaded based on the BattleTech version. These were introduced in 0.5.1.
 
 |Field|Type|Description|
 |:---|:---:|---|
