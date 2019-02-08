@@ -127,11 +127,12 @@ These fields determine if ModTek should load your mod based on the other install
 }
 ```
 
-### Manifest
+### Content
 
 |Field|Type|Description|
 |:---|:---:|---|
 |Manifest|array\<object\>|Entries that will be added to the game|
+|RemoveManifestEntries|array\<string\>|Entries that will be removed from the game|
 |CustomResourceTypes|array\<string\>|Custom resource types that this mod adds or consumes *(added in ModTek 0.7.0)*|
 |LoadImplicitManifest|bool|If the manifest should include the implicit StreamingAssets directory entry, *default true*|
 
