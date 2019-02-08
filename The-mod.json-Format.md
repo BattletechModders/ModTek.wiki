@@ -132,8 +132,8 @@ These fields determine if ModTek should load your mod based on the other install
 |Field|Type|Description|
 |:---|:---:|---|
 |Manifest|array\<object\>|Entries that will be added to the game|
-|RemoveManifestEntries|array\<string\>|Entries that will be removed from the game|
-|CustomResourceTypes|array\<string\>|Custom resource types that this mod adds or consumes *(added in ModTek 0.7.0)*|
+|RemoveManifestEntries|array\<string\>|Entries that will be removed from the game *(added in 0.7.0)*|
+|CustomResourceTypes|array\<string\>|Custom resource types that this mod adds or consumes *(added in 0.7.0)*|
 |LoadImplicitManifest|bool|If the manifest should include the implicit StreamingAssets directory entry, *default true*|
 
 Each entry is a JObject with the following fields:
@@ -148,7 +148,7 @@ Each entry is a JObject with the following fields:
 |AddToAddendum|string|The VersionManifest addundum that this entry should be added to, if not provided, not added to any addendum|
 |AddToDB|bool|If this entry should be added to the MetadataDatabase (MDD/MDDB), only for particular types|
 |ShouldMergeJSON|bool|If this .json file should be merged to an existing entry|
-|ShouldAppendText|bool|If this .csv/.txt file should be appended to an existing entry *(added in ModTek 0.7.0)*|
+|ShouldAppendText|bool|If this .csv/.txt file should be appended to an existing entry *(added in 0.7.0)*|
 
 ```json
 {
@@ -165,7 +165,7 @@ Each entry is a JObject with the following fields:
 
 #### ModTek's Built-in Custom Resource Types
 
-Custom resource types were added in ModTek 0.7.0.
+Custom resource types were added in 0.7.0.
 
 |Type|Description|
 |:---|---|
@@ -181,7 +181,7 @@ Custom resource types were added in ModTek 0.7.0.
 |:---|:---:|---|
 |DLL|string|Path to .dll file that should be loaded relative to the mod's directory|
 |DLLEntryPoint|string|Optional, the method that you want ModTek to call when your DLL is loaded|
-|EnableAssemblyVersionCheck|bool|Optional, if this assembly should be resolved no matter what version that other .`dll`s were linked against*(default true)* *(added in Modtek 0.6.0)*|
+|EnableAssemblyVersionCheck|bool|Optional, if this assembly should be resolved no matter what version that other .`dll`s were linked against*(default true)* *(added in 0.6.0)*|
 
 If `DLL` is provided and `DLLEntryPoint` is omitted, all public, static methods named `Init` will be called.
 
