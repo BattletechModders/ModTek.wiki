@@ -1,3 +1,5 @@
+First, download the [latest release here](https://github.com/BattletechModders/ModTek/releases).
+
 # ModTek 0.6.0 and after
 
 BTML has been integrated with ModTek in the 0.6.0 release.
