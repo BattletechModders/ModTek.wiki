@@ -10,6 +10,18 @@ BTML has been integrated with ModTek in the 0.6.0 release.
 * Run the injector program (`ModTekInjector.exe`) in that folder
 * DO NOT move anything from the `BATTLETECH\Mods\ModTek\` folder, it is self-contained.
 
+## For macOS
+
+1. Use the following directory instead of the BATTLETECH directory: ~/Library/Application\ Support/Steam/steamapps/common/BATTLETECH/BattleTech.app/Contents/Resources/
+2. If the Mods directory doesn't exist, create it here: ~/Library/Application\ Support/Steam/steamapps/common/BATTLETECH/BattleTech.app/Contents/Resources/Mods/
+3. Move the entire ModTek folder from the release download into the /Mods/ folder created above.
+4. You should now have a ~/Library/Application\ Support/Steam/steamapps/common/BATTLETECH/BattleTech.app/Contents/Resources/ModTek/ folder
+5. Run the injector program (ModTekInjector.exe) in that folder. To do this:
+	a. Open a Terminal window.
+	b. At the command line, type "cd ~/Library/Application\ Support/Steam/steamapps/common/BATTLETECH/BattleTech.app/Contents/Resources/Mods/" and press Return.
+	c. At the command line, type "mono ModTekInjector.exe" then press Return to run the injector.
+6. DO NOT move anything from the /Mods/ModTek/ folder, it is self-contained.
+
 # ModTek 0.5.1 and before
 
 # Installing BattleTech Mod Loader
